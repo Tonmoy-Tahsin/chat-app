@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chat App - Connect with Friends</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <!-- Username Modal -->
+    <div id="usernameModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h1>💬 Welcome to Chat</h1>
+                <p>Enter your name to start chatting</p>
+            </div>
+            <div class="modal-body">
+                <input type="text" id="usernameInput" placeholder="Your name..." maxlength="20" autocomplete="off">
+                <button id="joinBtn" class="primary-btn">Join Chat</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Chat Interface -->
+    <div id="chatContainer" class="chat-container hidden">
+        <!-- Header -->
+        <div class="chat-header">
+            <div class="header-left">
+                <h1 class="chat-title">💬 Chat Room</h1>
+                <div class="connection-status">
+                    <span class="status-dot"></span>
+                    <span id="statusText">Connected</span>
+                </div>
+            </div>
+            <div class="header-right">
+                <button id="toggleUsers" class="icon-btn">
+                    <span class="user-count-badge" id="userCount">0</span>
+                    👥
+                </button>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="chat-main">
+            <!-- Messages Area -->
+            <div class="messages-container">
+                <div id="messages" class="messages"></div>
+                <div id="typingIndicator" class="typing-indicator hidden">
+                    <span class="typing-text"></span>
+                </div>
+            </div>
+
+            <!-- Users Sidebar -->
+            <div id="usersSidebar" class="users-sidebar">
+                <div class="sidebar-header">
+                    <h3>Online Users</h3>
+                    <button id="closeSidebar" class="close-btn">✕</button>
+                </div>
+                <div id="usersList" class="users-list"></div>
+            </div>
+        </div>
+
+        <!-- Message Input -->
+        <div class="message-input-container">
+            <div class="input-wrapper">
+                <input type="text" id="messageInput" placeholder="Type a message..." autocomplete="off" maxlength="500">
+                <button id="sendBtn" class="send-btn">
+                    <span class="send-icon">➤</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="chat.js"></script>
+</body>
+
+</html>
